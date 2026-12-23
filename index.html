@@ -23,7 +23,20 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--kuning);outline-off
 main{position:relative;min-height:100vh;display:grid;grid-template-columns:1fr 372px;gap:clamp(32px,8vw,120px);max-width:1060px;margin:auto;padding:0 32px}
 header{align-self:center;padding:96px 0 214px}
 h1{font-size:clamp(36px,5.2vw,60px);line-height:1.02;font-weight:900;letter-spacing:-.03em;color:#0c3f3d;text-wrap:balance}
-.kata{font-size:19px;margin:12px 0 22px}
+.pandu{margin:16px 0 26px}
+.kata{font-size:22px;line-height:1.75;min-height:3.5em;max-width:23em;text-wrap:pretty}
+.kt{font-weight:700;color:#8a2f00;background:#fff7ea;border-radius:8px;padding:1px 10px;line-height:1.45;box-shadow:0 2px 0 #f26b1d;white-space:nowrap}
+.kt:hover{background:#fff}
+.kt:active{transform:translateY(2px);box-shadow:none}
+.kt.sudah{color:#0c3f3d;box-shadow:0 2px 0 #0c3f3d}
+.langkah{display:flex;max-width:400px;margin-top:14px;overflow:hidden}
+.langkah button{position:relative;flex:1;text-align:left;padding:4px 0;font-size:15px;color:#24504e}
+.langkah i{display:grid;place-items:center;width:34px;height:34px;margin:0 0 4px;border-radius:50%;background:#e3f4f1;font-style:normal;font-weight:700;position:relative;z-index:1}
+.langkah button:last-child{flex:none}
+.langkah button+button::before{content:"";position:absolute;top:20px;right:100%;width:var(--ruas,160px);height:3px;background:#e3f4f1}
+.langkah .lewat i,.langkah .lewat+button::before{background:#0c3f3d;color:#fff}
+.langkah .kini{font-weight:700;color:#0c3f3d}
+.langkah .kini i{background:#f26b1d;color:#2b1000}
 .unduh{display:inline-block;background:#0c3f3d;color:#fff;font-weight:700;text-decoration:none;padding:13px 24px;border-radius:12px}
 .unduh:hover{background:#0f5552}
 .jajan{position:absolute;left:32px;bottom:70px;display:flex;align-items:flex-end;gap:clamp(8px,1.6vw,20px)}
@@ -72,15 +85,29 @@ button.brs:active{background:#e9efe9}
 .kotak strong{display:block;font-size:44px;line-height:1.2;color:var(--hijau);margin-bottom:18px;font-variant-numeric:tabular-nums}
 .kotak .grid{margin:0 0 14px}
 .batal{width:100%;min-height:44px;color:var(--abu);font-weight:600}
+.asli{background:#fff3dc;color:#0c3f3d;padding:72px 32px 40px}
+.asli h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1;font-weight:900;letter-spacing:-.02em;max-width:996px;margin:0 auto 32px}
+.foto{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;max-width:996px;margin:auto}
+.foto img{display:block;width:100%;height:auto;border-radius:18px;border:5px solid #0b1f13}
+.foto figcaption{font-size:17px;font-weight:600;line-height:1.35;margin-top:14px}
+.asli footer{max-width:996px;margin:52px auto 0;font-size:15px}
+.asli footer a{color:inherit;display:inline-block;padding:10px 0}
 @media(max-width:940px){.renceng{display:none}}
 @media(max-width:820px){
 .tenda{height:58px}.tenda i{background:linear-gradient(#0003,#0000 45%),repeating-linear-gradient(90deg,#f26b1d 0 36px,#fff7ea 36px 72px);-webkit-mask:linear-gradient(#000 0 0) 0 0/100% 41px no-repeat,radial-gradient(circle at 50% 0,#000 17.5px,#0000 18px) 0 40px/36px 18px repeat-x;mask:linear-gradient(#000 0 0) 0 0/100% 41px no-repeat,radial-gradient(circle at 50% 0,#000 17.5px,#0000 18px) 0 40px/36px 18px repeat-x}
-main{display:block;padding:76px 12px 20px;max-width:430px}
-header{padding:0 4px;text-align:center}
-h1{font-size:32px}.kata{margin:4px 0 14px;font-size:16px}
-.jajan{position:static;justify-content:center;height:92px;margin-top:18px}.jajan button{zoom:.72}
-.hp{position:relative;margin:0;height:min(690px,calc(100svh - 40px));min-height:500px;border-radius:26px;padding:6px}.app{border-radius:20px}
-.meja{height:calc(min(690px,max(500px,100svh - 40px)) - 10px)}}
+main{display:flex;flex-direction:column;gap:0;padding:76px 12px 20px;max-width:430px}
+header{display:contents}
+h1,.unduh{align-self:center;text-align:center}
+h1{font-size:32px;margin-bottom:12px}
+.pandu{order:2;position:sticky;top:0;z-index:2;margin:0 -12px;padding:8px 14px;background:#d9f0ec;border-radius:0 0 14px 14px}
+.kata{font-size:17px;line-height:1.7;min-height:3.4em}.kt{padding:3px 9px}
+.langkah{max-width:none;margin-top:4px}.langkah button,.langkah button:last-child{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px}.langkah i{width:26px;height:26px;margin:0;font-size:14px}.langkah button+button::before{display:none}
+.asli{padding:44px 0 24px}.asli h2{padding:0 16px;margin-bottom:20px}
+.foto{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:16px;padding:0 16px 8px;scrollbar-width:none}.foto figure{flex:0 0 66%;max-width:260px;scroll-snap-align:start}
+.asli footer{margin-top:24px;padding:0 16px}
+.jajan{order:1;position:static;justify-content:center;height:92px;margin:16px 0 0}.jajan button{zoom:.72}
+.hp{order:3;align-self:stretch;position:relative;margin:10px 0 0;height:min(690px,calc(100svh - 146px));min-height:470px;border-radius:26px;padding:6px}.app{border-radius:20px}
+.meja{height:calc(min(690px,max(470px,100svh - 146px)) - 10px)}}
 </style>
 </head>
 <body>
@@ -92,13 +119,23 @@ h1{font-size:32px}.kata{margin:4px 0 14px;font-size:16px}
 <button class="renceng dua" data-a="tambah:3" aria-label="Kopi Sachet"><svg viewBox="0 0 36 146"><path stroke="#5b2f13" stroke-width="2" d="M18 0v10"/><g transform="translate(0 10)"><path fill="#b02a37" d="M2 0h32v34H2z"/><path fill="#3b1d0a" d="M2 12h32v13H2z"/><ellipse cx="18" cy="18.500" rx="8" ry="4.500" fill="#fff7ea"/><path stroke="#0003" stroke-dasharray="2 2" d="M2 .5h32"/></g><g transform="translate(0 44)"><path fill="#b02a37" d="M2 0h32v34H2z"/><path fill="#3b1d0a" d="M2 12h32v13H2z"/><ellipse cx="18" cy="18.500" rx="8" ry="4.500" fill="#fff7ea"/><path stroke="#0003" stroke-dasharray="2 2" d="M2 .5h32"/></g><g transform="translate(0 78)"><path fill="#b02a37" d="M2 0h32v34H2z"/><path fill="#3b1d0a" d="M2 12h32v13H2z"/><ellipse cx="18" cy="18.500" rx="8" ry="4.500" fill="#fff7ea"/><path stroke="#0003" stroke-dasharray="2 2" d="M2 .5h32"/></g><g transform="translate(0 112)"><path fill="#b02a37" d="M2 0h32v34H2z"/><path fill="#3b1d0a" d="M2 12h32v13H2z"/><ellipse cx="18" cy="18.500" rx="8" ry="4.500" fill="#fff7ea"/><path stroke="#0003" stroke-dasharray="2 2" d="M2 .5h32"/></g></svg></button>
 <header>
 <h1>Kasir Toko &amp; Warung</h1>
-<p class="kata">Cepat, tanpa internet. Coba pencet.</p>
+<div class="pandu"><p class="kata" id="cerita" aria-live="polite"></p><div class="langkah" id="langkah"></div></div>
 <a class="unduh" href="https://play.google.com/store/apps/details?id=id.qirim.kasirwarung">Unduh di Play Store</a>
 <div class="jajan"><button data-a="tambah:2" aria-label="Beras Pandan Wangi" style="height:118px"><svg viewBox="0 0 90 118"><path fill="#fffaf0" d="M12 14c-9 24-10 80-4 100 20 5 54 5 74 0 6-20 5-76-4-100z"/><path fill="#e7dcc6" d="M12 14c20 6 46 6 66 0l5-12c-9 5-14 0-20 3-9 4-13-3-20 0S24 6 7 2z"/><path fill="#15803d" d="M6 48h78v40H5z"/><path stroke="#f7c948" stroke-width="4" stroke-linecap="round" fill="none" d="M45 82V56M45 66c-9 0-12-5-12-10M45 66c9 0 12-5 12-10M45 77c-9 0-12-5-12-10M45 77c9 0 12-5 12-10"/></svg></button><button data-a="tambah:4" aria-label="Minyak Goreng 1 L" style="height:112px"><svg viewBox="0 0 46 112"><path fill="#c92a2a" d="M15 0h16v12H15z"/><path fill="#f7b731" d="M16 12h14v12c0 6 12 9 12 20v60c0 5-3 8-8 8H12c-5 0-8-3-8-8V44c0-11 12-14 12-20z"/><path fill="#fff7ea" d="M4 56h38v32H4z"/><path fill="#f26b1d" d="M23 61c8 9 8 12 8 15a8 8 0 0 1-16 0c0-3 0-6 8-15z"/><path fill="#fff6" d="M9 44c0-5 4-7 7-10v14H9z"/></svg></button><button data-a="tambah:1" aria-label="Telur Ayam" style="height:54px"><svg viewBox="0 0 114 54"><ellipse cx="14" cy="17" rx="8" ry="10.500" fill="#d99a6c"/><ellipse cx="11" cy="13" rx="2" ry="3" fill="#fff8"/><ellipse cx="31" cy="17" rx="8" ry="10.500" fill="#d99a6c"/><ellipse cx="28" cy="13" rx="2" ry="3" fill="#fff8"/><ellipse cx="48" cy="17" rx="8" ry="10.500" fill="#d99a6c"/><ellipse cx="45" cy="13" rx="2" ry="3" fill="#fff8"/><ellipse cx="65" cy="17" rx="8" ry="10.500" fill="#d99a6c"/><ellipse cx="62" cy="13" rx="2" ry="3" fill="#fff8"/><ellipse cx="82" cy="17" rx="8" ry="10.500" fill="#d99a6c"/><ellipse cx="79" cy="13" rx="2" ry="3" fill="#fff8"/><ellipse cx="99" cy="17" rx="8" ry="10.500" fill="#d99a6c"/><ellipse cx="96" cy="13" rx="2" ry="3" fill="#fff8"/><ellipse cx="14" cy="27" rx="8" ry="10.500" fill="#e8b088"/><ellipse cx="11" cy="23" rx="2" ry="3" fill="#fff8"/><ellipse cx="31" cy="27" rx="8" ry="10.500" fill="#e8b088"/><ellipse cx="28" cy="23" rx="2" ry="3" fill="#fff8"/><ellipse cx="48" cy="27" rx="8" ry="10.500" fill="#e8b088"/><ellipse cx="45" cy="23" rx="2" ry="3" fill="#fff8"/><ellipse cx="65" cy="27" rx="8" ry="10.500" fill="#e8b088"/><ellipse cx="62" cy="23" rx="2" ry="3" fill="#fff8"/><ellipse cx="82" cy="27" rx="8" ry="10.500" fill="#e8b088"/><ellipse cx="79" cy="23" rx="2" ry="3" fill="#fff8"/><ellipse cx="99" cy="27" rx="8" ry="10.500" fill="#e8b088"/><ellipse cx="96" cy="23" rx="2" ry="3" fill="#fff8"/><path fill="#8c97a3" d="M0 30h114l-7 24H7z"/><path stroke="#6b7682" stroke-width="2" d="M22 34l3 18M39 34l2 18M57 34v18M75 34l-2 18M92 34l-3 18"/></svg></button><button data-a="tambah:8" aria-label="Teh Celup" style="height:62px"><svg viewBox="0 0 78 62"><path fill="#c92a2a" d="M0 10h78v52H0z"/><path fill="#a51f1f" d="M8 0h62l8 10H0z"/><circle cx="39" cy="36" r="18" fill="#fff7ea"/><path fill="#2f9e44" d="M39 48c-12-8-10-19 0-26 10 7 12 18 0 26z"/><path stroke="#fff7ea" stroke-width="1.500" d="M39 27v21"/></svg></button><button data-a="tambah:7" aria-label="Air Mineral 600 ml" style="height:98px"><svg viewBox="0 0 34 98"><path fill="#1c7ed6" d="M10 0h14v10H10z"/><path fill="#e7f5ffd9" d="M11 10h12v7c0 6 9 8 9 17v56c0 5-3 8-7 8H9c-4 0-7-3-7-8V34c0-9 9-11 9-17z"/><path fill="#1c7ed6" d="M2 44h30v24H2z"/><path fill="none" stroke="#fff" stroke-width="3" d="M5 58c5-6 9 5 13 0s7-3 11-1"/></svg></button></div>
 </header>
 <div class="hp"><div class="app" id="app"></div></div>
 </main>
 </div>
+<section class="asli">
+<h2>Begini aslinya di HP</h2>
+<div class="foto">
+<figure><img src="layar/kasir.webp" width="600" height="1187" loading="lazy" alt="Layar kasir dengan daftar barang dan total belanja"><figcaption>Ketuk, langsung total</figcaption></figure>
+<figure><img src="layar/ecer.webp" width="600" height="1187" loading="lazy" alt="Layar jumlah telur ayam setengah kilo"><figcaption>Telur setengah kilo? Bisa</figcaption></figure>
+<figure><img src="layar/bayar.webp" width="600" height="1187" loading="lazy" alt="Layar pembayaran dengan kembalian 28.500"><figcaption>Kembalian dihitung sendiri</figcaption></figure>
+<figure><img src="layar/laporan.webp" width="600" height="1187" loading="lazy" alt="Layar laporan omzet hari ini"><figcaption>Omzet hari ini kelihatan</figcaption></figure>
+</div>
+<footer><a href="privasi.html">Kebijakan privasi</a></footer>
+</section>
 <script>
 {
 const barang=[['Indomie Goreng',3500,'bungkus',120],['Telur Ayam',28500,'kg',12,1],['Beras Pandan Wangi',16500,'kg',50,1],['Kopi Sachet',2000,'pcs',80],['Minyak Goreng 1 L',19000,'botol',24],['Gula Pasir',17500,'kg',20,1],['Sabun Mandi',5000,'pcs',36],['Air Mineral 600 ml',4000,'botol',48],['Teh Celup',7500,'kotak',18]]
@@ -120,10 +157,22 @@ const bayar=()=>{const t=total(),u=uang??t;return`<div class="bar"><button data-
 const laporan=()=>`<div class="bar">Laporan</div><div class="isi"><div class="total">Omzet hari ini<strong>${rp(omzet)}</strong>${nota} nota</div>${nota?'':'<p class="kosong">Coba jualan dulu di Kasir</p>'}</div>${nav()}`;
 const kotak=()=>pilih?`<div class="tirai"><div class="kotak" role="dialog" aria-label="Jumlah"><h2>${pilih.nama}</h2><div class="grid">${[[.25,'¼'],[.5,'½'],[1,'1'],[2,'2']].filter(([q])=>q<=sisa(pilih)).map(([q,s])=>`<button data-a="curah:${q}">${s} ${pilih.sat}</button>`).join('')}</div><button class="batal" data-a="tutup">Batal</button></div></div>`
 :selesai!=null?`<div class="tirai"><div class="kotak" role="dialog" aria-label="Kembalian">Kembalian<strong>${rp(selesai)}</strong><button class="bayar tengah" data-a="tutup">Selesai</button></div></div>`:'';
+const kt=(a,s,on)=>`<button class="kt${on?' sudah':''}" data-a="${a}">${s}</button>`;
+const cerita=()=>{const t=total();
+if(pilih)return`${pilih.nama}, berapa? ${[[.25,'¼'],[.5,'½'],[1,'1']].filter(([q])=>q<=sisa(pilih)).map(([q,s])=>kt('curah:'+q,s+' '+pilih.sat)).join(' ')}`;
+if(selesai!=null)return`Kembalian ${rp(selesai)}, struk siap. ${kt('langkah:2','Lihat laporan')}`;
+if(layar=='bayar')return uang==null?`Total ${rp(t)}. Uangnya ${cepat(t).slice(0,2).map(n=>kt('uang:'+n,rp(n))).join(' atau ')}?`:`Kembali ${rp(uang-t)}. ${kt('simpan','Bayar')}`;
+if(layar=='laporan')return nota?`Omzet ${rp(omzet)}, tercatat sendiri. ${kt('langkah:0','Jualan lagi')}`:`Masih kosong. ${kt('langkah:0','Jualan dulu')}`;
+const k=(i,s)=>kt('tambah:'+i,s,isi.has(barang[i]));
+return`Ada yang beli ${k(0,'Indomie')}, ${k(3,'kopi')}, dan ${k(1,'telur')}.${isi.size?` Lanjut ${kt('langkah:1','bayar '+rp(t))}`:''}`};
+const kini=()=>layar=='bayar'?1:layar=='laporan'||selesai!=null?2:0;
+const langkah=()=>['Pilih','Bayar','Laporan'].map((s,i)=>`<button data-a="langkah:${i}" class="${i==kini()?'kini':i<kini()?'lewat':''}"${i==kini()?' aria-current="step"':''}><i>${i+1}</i>${s}</button>`).join('');
 let dulu='';
-const gambar=()=>{const g=app.querySelector('.isi')?.scrollTop||0,k=layar+tab;app.innerHTML={kasir,bayar,laporan}[layar]()+kotak();if(k==dulu)app.querySelector('.isi').scrollTop=g;dulu=k};
+let fokus='';
+const gambar=()=>{fokus=document.activeElement?.dataset?.a;const g=app.querySelector('.isi')?.scrollTop||0,k=layar+tab;app.innerHTML={kasir,bayar,laporan}[layar]()+kotak();if(k==dulu)app.querySelector('.isi').scrollTop=g;dulu=k;const f=fokus;for(const[id,h]of[['cerita',cerita()],['langkah',langkah()]]){const e=document.getElementById(id);if(e.innerHTML!=h)e.innerHTML=h}if(f)document.querySelector(`[data-a="${f}"]`)?.focus({preventScroll:true})};
 const masuk=(b,q)=>{if(sisa(b)>=q)isi.set(b,(isi.get(b)||0)+q)};
 const aksi={
+langkah:v=>{pilih=selesai=null;uang=null;if(v==1&&!isi.size)for(const i of[0,3])masuk(barang[i],1);layar=['kasir','bayar','laporan'][v]},
 ke:v=>{layar=v;uang=null},tab:v=>{tab=v},uang:v=>{uang=+v},
 tambah:v=>{const b=barang[v];layar='kasir';selesai=null;b.curah?pilih=b:masuk(b,1)},
 curah:v=>{masuk(pilih,+v);pilih=null},
@@ -131,7 +180,6 @@ kurang:v=>{isi.delete(barang[v])},
 tutup:()=>{pilih=selesai=null},
 simpan:()=>{const t=total();for(const[b,q]of isi)b.stok-=q;selesai=(uang??t)-t;omzet+=t;nota++;isi=new Map;uang=null;layar='kasir';tab='barang'}};
 document.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a||a.disabled)return;const[n,v]=a.dataset.a.split(':');aksi[n](v);gambar()});
-for(const v of[0,0,3])masuk(barang[v],1);
 gambar();
 }
 </script>

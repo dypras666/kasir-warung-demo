@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kasir Toko & Warung</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Aplikasi kasir offline untuk toko dan warung. Coba demonya langsung di sini.">
+<meta name="theme-color" content="#0f5f2d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='2' y='2' width='44' height='44' rx='8' fill='%2315803d'/%3E%3Cpath fill='%23fff' d='M12 22h24v15H12z'/%3E%3Cpath fill='%23f59e0b' d='M10 12h28l2 8a4 4 0 0 1-8 0 4 4 0 0 1-8 0 4 4 0 0 1-8 0 4 4 0 0 1-8 0z'/%3E%3Cpath fill='%230f5f2d' d='M20 27h8v10h-8z'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;--hijau:#15803d;--tua:#0f5f2d;--kuning:#f59e0b;--abu:#5b6470;--garis:#d6ddd8;--latar:#f1f5f2;--teks:#111827}
+*{box-sizing:border-box;min-width:0;margin:0}
+[hidden]{display:none!important}
+html,body{min-height:100%}
+body{background:var(--tua);color:#fff;font:16px/1.5 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:3px solid var(--kuning);outline-offset:2px}
+main{min-height:100vh;display:grid;grid-template-columns:1fr 390px;gap:clamp(32px,8vw,120px);align-items:center;max-width:1040px;margin:auto;padding:32px}
+.logo{width:72px;display:block;margin-bottom:24px}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.08;font-weight:800;letter-spacing:-.02em}
+.kata{font-size:19px;margin:14px 0 28px;color:#dcfce7}
+.unduh{display:inline-block;background:var(--kuning);color:#111827;font-weight:700;text-decoration:none;padding:13px 24px;border-radius:12px}
+.hp{height:min(780px,calc(100vh - 64px));min-height:480px;background:#0b1f13;border-radius:44px;padding:11px;box-shadow:0 30px 60px #0006}
+.app{position:relative;height:100%;border-radius:34px;overflow:hidden;background:var(--latar);color:var(--teks);display:flex;flex-direction:column;user-select:none}
+.bar{background:var(--hijau);color:#fff;padding:18px 16px 14px;font-size:19px;font-weight:700;display:flex;align-items:center;gap:10px;min-height:62px}
+.bar button{font-size:24px;line-height:1;width:44px;height:44px;margin:-10px 0 -10px -12px}
+.isi{flex:1;scrollbar-width:none;overflow-y:auto;overscroll-behavior:contain}
+.tab{display:flex;background:#e0e6e2;border-radius:12px;padding:4px;margin:10px}
+.tab button{flex:1;min-height:42px;border-radius:9px;font-weight:600;color:var(--abu)}
+.tab .on{background:#fff;color:var(--tua);box-shadow:inset 0 0 0 2px var(--hijau)}
+.brs{display:flex;width:100%;text-align:left;align-items:center;gap:12px;background:#fff;border-bottom:1px solid var(--garis);padding:11px 16px;min-height:62px}
+button.brs:active{background:#e9efe9}
+.brs>span:first-child{flex:1}
+.brs b{display:block;font-size:16px;line-height:1.3}
+.brs small{font-size:13.5px;color:var(--abu)}
+.kn{font-variant-numeric:tabular-nums;white-space:nowrap}
+.kosong{text-align:center;color:var(--abu);padding:70px 24px}
+.kaki{background:#fff;border-top:1px solid var(--garis);padding:10px}
+.bayar{width:100%;min-height:60px;background:var(--hijau);color:#fff;border-radius:12px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-weight:700}
+.bayar:active{background:var(--tua)}
+.bayar:disabled{background:#cdd5cf;cursor:default}
+.bayar big{font-size:23px;font-variant-numeric:tabular-nums}
+.bayar.tengah{justify-content:center;font-size:18px}
+.nav{display:flex;background:#fff;border-top:1px solid var(--garis);padding-bottom:4px}
+.nav button{flex:1;min-height:50px;font-size:14px;color:var(--abu);border-top:3px solid transparent}
+.nav .on{color:var(--hijau);font-weight:700;border-color:var(--hijau)}
+.total{background:var(--hijau);color:#fff;border-radius:16px;padding:16px 18px;margin:12px}
+.total strong{display:block;font-size:36px;line-height:1.2;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px}
+.grid button{min-height:58px;border-radius:12px;background:#fff;border:1px solid #bcc7bf;font-size:18px;font-weight:700;color:var(--tua)}
+.grid .on{background:#dcfce7;border:2px solid var(--hijau)}
+.kembali{display:flex;justify-content:space-between;align-items:baseline;padding:2px 6px 10px;color:var(--abu)}
+.kembali b{font-size:26px;color:var(--hijau);font-variant-numeric:tabular-nums}
+.tirai{position:absolute;inset:0;background:#0009;display:grid;place-items:center;padding:22px}
+.kotak{background:#fff;border-radius:16px;padding:20px;width:100%}
+.kotak h2{font-size:19px;margin-bottom:14px}
+.kotak strong{display:block;font-size:44px;line-height:1.2;color:var(--hijau);margin-bottom:18px;font-variant-numeric:tabular-nums}
+.kotak .grid{margin:0 0 14px}
+.batal{width:100%;min-height:44px;color:var(--abu);font-weight:600}
+@media(max-width:820px){
+main{grid-template-columns:minmax(0,1fr);gap:20px;padding:20px 12px 24px;max-width:430px}
+header{display:grid;grid-template-columns:52px 1fr;column-gap:14px;align-items:center;padding:0 4px}
+.logo{width:52px;margin:0}h1{font-size:25px}.kata{grid-column:2;margin:2px 0 0;font-size:15px}
+.unduh{grid-column:1/-1;text-align:center;margin-top:16px}
+.hp{height:min(700px,calc(100svh - 130px));min-height:500px;border-radius:26px;padding:6px}.app{border-radius:20px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="8" fill="#15803d"/><path fill="#fff" d="M12 22h24v15H12z"/><path fill="#f59e0b" d="M10 12h28l2 8a4 4 0 0 1-8 0 4 4 0 0 1-8 0 4 4 0 0 1-8 0 4 4 0 0 1-8 0z"/><path fill="#0f5f2d" d="M20 27h8v10h-8z"/></svg>
+<h1>Kasir Toko &amp; Warung</h1>
+<p class="kata">Cepat, tanpa internet. Coba pencet.</p>
+<a class="unduh" href="https://play.google.com/store/apps/details?id=id.qirim.kasirwarung">Unduh di Play Store</a>
+</header>
+<div class="hp"><div class="app" id="app"></div></div>
+</main>
+<script>
+{
+const barang=[['Indomie Goreng',3500,'bungkus',120],['Telur Ayam',28500,'kg',12,1],['Beras Pandan Wangi',16500,'kg',50,1],['Kopi Sachet',2000,'pcs',80],['Minyak Goreng 1 L',19000,'botol',24],['Gula Pasir',17500,'kg',20,1],['Sabun Mandi',5000,'pcs',36],['Air Mineral 600 ml',4000,'botol',48],['Teh Celup',7500,'kotak',18]]
+.map(([nama,harga,sat,stok,curah])=>({nama,harga,sat,stok,curah}));
+const app=document.getElementById('app'),rp=n=>n.toLocaleString('id-ID'),jml=q=>q.toLocaleString('id-ID');
+let layar='kasir',tab='barang',isi=new Map,uang=null,pilih=null,selesai=null,nota=0,omzet=0;
+const total=()=>[...isi].reduce((t,[b,q])=>t+Math.round(b.harga*q/100)*100,0);
+const cepat=t=>[...new Set([5e3,1e4,5e4,1e5].map(k=>Math.ceil(t/k)*k))].filter(n=>n>t).slice(0,3);
+const sisa=b=>b.stok-(isi.get(b)||0);
+const nav=()=>`<nav class="nav"><button data-a="ke:kasir" class="${layar=='kasir'?'on':''}">Kasir</button><button data-a="ke:laporan" class="${layar=='laporan'?'on':''}">Laporan</button></nav>`;
+const kasir=()=>`<div class="bar">Warung Bu Siti</div>
+<div class="tab"><button data-a="tab:barang" class="${tab=='barang'?'on':''}">Barang</button><button data-a="tab:isi" class="${tab=='isi'?'on':''}">Keranjang${isi.size?` (${isi.size})`:''}</button></div>
+<div class="isi">${tab=='barang'?barang.map((b,i)=>`<button class="brs" data-a="tambah:${i}"><span><b>${b.nama}</b><small>${rp(b.harga)} / ${b.sat}</small></span><small class="kn">stok ${jml(sisa(b))}</small></button>`).join('')
+:isi.size?[...isi].map(([b,q])=>`<button class="brs" data-a="kurang:${barang.indexOf(b)}" aria-label="Hapus ${b.nama}"><span><b>${b.nama}</b><small>${jml(q)} ${b.sat}</small></span><span class="kn">${rp(Math.round(b.harga*q/100)*100)}</span><small>✕</small></button>`).join(''):'<p class="kosong">Belum ada belanjaan</p>'}</div>
+<div class="kaki"><button class="bayar" data-a="ke:bayar" ${isi.size?'':'disabled'}><big>${rp(total())}</big><span>BAYAR ›</span></button></div>${nav()}`;
+const bayar=()=>{const t=total(),u=uang??t;return`<div class="bar"><button data-a="ke:kasir" aria-label="Kembali">‹</button>Pembayaran</div>
+<div class="isi"><div class="total">Total<strong>${rp(t)}</strong></div><div class="grid"><button data-a="uang:${t}" class="${u==t?'on':''}">Uang pas</button>${cepat(t).map(n=>`<button data-a="uang:${n}" class="${u==n?'on':''}">${rp(n)}</button>`).join('')}</div></div>
+<div class="kaki"><div class="kembali">Kembalian<b>${rp(u-t)}</b></div><button class="bayar tengah" data-a="simpan">Bayar</button></div>`};
+const laporan=()=>`<div class="bar">Laporan</div><div class="isi"><div class="total">Omzet hari ini<strong>${rp(omzet)}</strong>${nota} nota</div>${nota?'':'<p class="kosong">Coba jualan dulu di Kasir</p>'}</div>${nav()}`;
+const kotak=()=>pilih?`<div class="tirai"><div class="kotak" role="dialog" aria-label="Jumlah"><h2>${pilih.nama}</h2><div class="grid">${[[.25,'¼'],[.5,'½'],[1,'1'],[2,'2']].filter(([q])=>q<=sisa(pilih)).map(([q,s])=>`<button data-a="curah:${q}">${s} ${pilih.sat}</button>`).join('')}</div><button class="batal" data-a="tutup">Batal</button></div></div>`
+:selesai!=null?`<div class="tirai"><div class="kotak" role="dialog" aria-label="Kembalian">Kembalian<strong>${rp(selesai)}</strong><button class="bayar tengah" data-a="tutup">Selesai</button></div></div>`:'';
+let dulu='';
+const gambar=()=>{const g=app.querySelector('.isi')?.scrollTop||0,k=layar+tab;app.innerHTML={kasir,bayar,laporan}[layar]()+kotak();if(k==dulu)app.querySelector('.isi').scrollTop=g;dulu=k};
+const masuk=(b,q)=>{if(sisa(b)>=q)isi.set(b,(isi.get(b)||0)+q)};
+const aksi={
+ke:v=>{layar=v;uang=null},tab:v=>{tab=v},uang:v=>{uang=+v},
+tambah:v=>{const b=barang[v];b.curah?pilih=b:masuk(b,1)},
+curah:v=>{masuk(pilih,+v);pilih=null},
+kurang:v=>{isi.delete(barang[v])},
+tutup:()=>{pilih=selesai=null},
+simpan:()=>{const t=total();for(const[b,q]of isi)b.stok-=q;selesai=(uang??t)-t;omzet+=t;nota++;isi=new Map;uang=null;layar='kasir';tab='barang'}};
+app.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a||a.disabled)return;const[n,v]=a.dataset.a.split(':');aksi[n](v);gambar()});
+for(const v of[0,0,3])masuk(barang[v],1);
+gambar();
+}
+</script>
+</body>
+</html>

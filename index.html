@@ -74,6 +74,13 @@ button.brs:active{background:#e9efe9}
 .nav .on{color:var(--hijau);font-weight:700;border-color:var(--hijau)}
 .total{background:var(--hijau);color:#fff;border-radius:16px;padding:16px 18px;margin:12px}
 .total strong{display:block;font-size:36px;line-height:1.2;font-variant-numeric:tabular-nums}
+.kartu{background:#fff;border:1px solid var(--garis);border-radius:14px;padding:14px 16px;margin:12px}
+.jam{display:flex;align-items:flex-end;gap:5px;height:106px;margin-top:8px}
+.jam span{flex:1;text-align:center;font-size:12px;color:var(--abu)}
+.jam i{display:block;background:#8cc7a0;border-radius:4px 4px 0 0;margin-bottom:4px}
+.jam .baru{color:var(--tua);font-weight:700}.jam .baru i{background:var(--kuning)}
+.kartu p{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:10px}
+.kartu small{display:block;font-size:13.5px;color:var(--abu)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px}
 .grid button{min-height:58px;border-radius:12px;background:#fff;border:1px solid #bcc7bf;font-size:18px;font-weight:700;color:var(--tua)}
 .grid .on{background:#dcfce7;border:2px solid var(--hijau)}
@@ -103,7 +110,7 @@ h1{font-size:32px;margin-bottom:12px}
 .kata{font-size:17px;line-height:1.7;min-height:3.4em}.kt{padding:3px 9px}
 .langkah{max-width:none;margin-top:4px}.langkah button,.langkah button:last-child{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px}.langkah i{width:26px;height:26px;margin:0;font-size:14px}.langkah button+button::before{display:none}
 .asli{padding:44px 0 24px}.asli h2{padding:0 16px;margin-bottom:20px}
-.foto{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:16px;padding:0 16px 8px;scrollbar-width:none}.foto figure{flex:0 0 66%;max-width:260px;scroll-snap-align:start}
+.foto{grid-template-columns:1fr 1fr;gap:22px 14px;padding:0 16px}.foto img{border-width:3px;border-radius:14px}.foto figcaption{font-size:15px;margin-top:8px}
 .asli footer{margin-top:24px;padding:0 16px}
 .jajan{order:1;position:static;justify-content:center;height:92px;margin:16px 0 0}.jajan button{zoom:.72}
 .hp{order:3;align-self:stretch;position:relative;margin:10px 0 0;height:min(690px,calc(100svh - 146px));min-height:470px;border-radius:26px;padding:6px}.app{border-radius:20px}
@@ -141,7 +148,9 @@ h1{font-size:32px;margin-bottom:12px}
 const barang=[['Indomie Goreng',3500,'bungkus',120],['Telur Ayam',28500,'kg',12,1],['Beras Pandan Wangi',16500,'kg',50,1],['Kopi Sachet',2000,'pcs',80],['Minyak Goreng 1 L',19000,'botol',24],['Gula Pasir',17500,'kg',20,1],['Sabun Mandi',5000,'pcs',36],['Air Mineral 600 ml',4000,'botol',48],['Teh Celup',7500,'kotak',18]]
 .map(([nama,harga,sat,stok,curah])=>({nama,harga,sat,stok,curah}));
 const app=document.getElementById('app'),rp=n=>n.toLocaleString('id-ID'),jml=q=>q.toLocaleString('id-ID');
-let layar='kasir',tab='barang',isi=new Map,uang=null,pilih=null,selesai=null,nota=0,omzet=0;
+let layar='kasir',tab='barang',isi=new Map,uang=null,pilih=null,selesai=null,nota=13,jual=0;
+// jualan contoh hari ini: jam 7-17, jualan pengunjung masuk jam 18
+const jam=[18500,27000,21500,12000,9500,14000,7500,6000,11000,24500,45800,0],laku=new Map([[0,14],[1,1.5],[3,11],[2,3],[8,2],[4,1]].map(([i,q])=>[barang[i],q])),omzet=()=>jam.reduce((a,b)=>a+b);
 const total=()=>[...isi].reduce((t,[b,q])=>t+Math.round(b.harga*q/100)*100,0);
 const cepat=t=>[...new Set([5e3,1e4,5e4,1e5].map(k=>Math.ceil(t/k)*k))].filter(n=>n>t).slice(0,3);
 const sisa=b=>b.stok-(isi.get(b)||0);
@@ -154,7 +163,9 @@ const kasir=()=>`<div class="bar">Warung Bu Siti</div>
 const bayar=()=>{const t=total(),u=uang??t;return`<div class="bar"><button data-a="ke:kasir" aria-label="Kembali">‹</button>Pembayaran</div>
 <div class="isi"><div class="total">Total<strong>${rp(t)}</strong></div><div class="grid"><button data-a="uang:${t}" class="${u==t?'on':''}">Uang pas</button>${cepat(t).map(n=>`<button data-a="uang:${n}" class="${u==n?'on':''}">${rp(n)}</button>`).join('')}</div></div>
 <div class="kaki"><div class="kembali">Kembalian<b>${rp(u-t)}</b></div><button class="bayar tengah" data-a="simpan">Bayar</button></div>`};
-const laporan=()=>`<div class="bar">Laporan</div><div class="isi"><div class="total">Omzet hari ini<strong>${rp(omzet)}</strong>${nota} nota</div>${nota?'':'<p class="kosong">Coba jualan dulu di Kasir</p>'}</div>${nav()}`;
+const laporan=()=>{const m=Math.max(...jam),top=[...laku].map(([b,q])=>[b,q,Math.round(b.harga*q/100)*100]).sort((a,b)=>b[2]-a[2]).slice(0,4);return`<div class="bar">Laporan</div><div class="isi"><div class="total">Omzet hari ini<strong>${rp(omzet())}</strong>${nota} nota</div>
+<div class="kartu"><b>Omzet per jam</b><div class="jam">${jam.map((n,i)=>`<span class="${i==11?'baru':''}"><i style="height:${n?Math.max(4,n/m*78):0}px"></i>${i+7}</span>`).join('')}</div></div>
+<div class="kartu"><b>Barang terlaris</b>${top.map(([b,q,n])=>`<p><span>${b.nama}<small>${jml(q)} ${b.sat}</small></span><b class="kn">${rp(n)}</b></p>`).join('')}</div></div>${nav()}`};
 const kotak=()=>pilih?`<div class="tirai"><div class="kotak" role="dialog" aria-label="Jumlah"><h2>${pilih.nama}</h2><div class="grid">${[[.25,'¼'],[.5,'½'],[1,'1'],[2,'2']].filter(([q])=>q<=sisa(pilih)).map(([q,s])=>`<button data-a="curah:${q}">${s} ${pilih.sat}</button>`).join('')}</div><button class="batal" data-a="tutup">Batal</button></div></div>`
 :selesai!=null?`<div class="tirai"><div class="kotak" role="dialog" aria-label="Kembalian">Kembalian<strong>${rp(selesai)}</strong><button class="bayar tengah" data-a="tutup">Selesai</button></div></div>`:'';
 const kt=(a,s,on)=>`<button class="kt${on?' sudah':''}" data-a="${a}">${s}</button>`;
@@ -162,7 +173,7 @@ const cerita=()=>{const t=total();
 if(pilih)return`${pilih.nama}, berapa? ${[[.25,'¼'],[.5,'½'],[1,'1']].filter(([q])=>q<=sisa(pilih)).map(([q,s])=>kt('curah:'+q,s+' '+pilih.sat)).join(' ')}`;
 if(selesai!=null)return`Kembalian ${rp(selesai)}, struk siap. ${kt('langkah:2','Lihat laporan')}`;
 if(layar=='bayar')return uang==null?`Total ${rp(t)}. Uangnya ${cepat(t).slice(0,2).map(n=>kt('uang:'+n,rp(n))).join(' atau ')}?`:`Kembali ${rp(uang-t)}. ${kt('simpan','Bayar')}`;
-if(layar=='laporan')return nota?`Omzet ${rp(omzet)}, tercatat sendiri. ${kt('langkah:0','Jualan lagi')}`:`Masih kosong. ${kt('langkah:0','Jualan dulu')}`;
+if(layar=='laporan')return jual?`Jualan tadi langsung tercatat. ${kt('langkah:0','Jualan lagi')}`:`Omzet hari ini ${rp(omzet())}. ${kt('langkah:0','Coba jualan')}`;
 const k=(i,s)=>kt('tambah:'+i,s,isi.has(barang[i]));
 return`Ada yang beli ${k(0,'Indomie')}, ${k(3,'kopi')}, dan ${k(1,'telur')}.${isi.size?` Lanjut ${kt('langkah:1','bayar '+rp(t))}`:''}`};
 const kini=()=>layar=='bayar'?1:layar=='laporan'||selesai!=null?2:0;
@@ -178,7 +189,7 @@ tambah:v=>{const b=barang[v];layar='kasir';selesai=null;b.curah?pilih=b:masuk(b,
 curah:v=>{masuk(pilih,+v);pilih=null},
 kurang:v=>{isi.delete(barang[v])},
 tutup:()=>{pilih=selesai=null},
-simpan:()=>{const t=total();for(const[b,q]of isi)b.stok-=q;selesai=(uang??t)-t;omzet+=t;nota++;isi=new Map;uang=null;layar='kasir';tab='barang'}};
+simpan:()=>{const t=total();for(const[b,q]of isi){b.stok-=q;laku.set(b,(laku.get(b)||0)+q)}selesai=(uang??t)-t;jam[11]+=t;nota++;jual++;isi=new Map;uang=null;layar='kasir';tab='barang'}};
 document.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a||a.disabled)return;const[n,v]=a.dataset.a.split(':');aksi[n](v);gambar()});
 gambar();
 }

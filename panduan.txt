@@ -1,0 +1,227 @@
+# Panduan modul Kasir Toko & Warung
+#
+# Berkas ini ada dua salinan:
+#   1. di dalam aplikasi  : app/src/main/res/raw/panduan.txt (repo kasir-warung)
+#   2. di web             : panduan.txt (repo kasir-warung-demo), boleh diubah kapan saja tanpa merilis aplikasi
+# Aplikasi memakai yang di web kalau versinya sama atau lebih besar dari bawaannya. HP mengambilnya sekali sehari.
+#
+# Cara menulis:
+#   [pulsa]        nama modul. [pulsa 25] = hanya untuk aplikasi versionCode 25 ke atas, ditulis di bawah [pulsa].
+#   baris pertama  judul langkah. Baris berikutnya penjelasannya, boleh dipotong jadi beberapa baris.
+#   - butir        jadi butir di baris sendiri.
+#   > Teks | tujuan   tombol. Tujuan: nama modul, barang, barang-baru, stok, impor, printer, metode, pin,
+#                     atau tautan https ke YouTube.
+#   baris kosong   langkah berikutnya. Paling banyak 8 langkah per modul; 2 atau 3 lebih enak dibaca.
+#   #              catatan, tidak tampil.
+#
+# Naikkan angka versi di bawah kalau salinan di dalam aplikasi berubah.
+
+versi 1
+
+[ringkas]
+Lihat hasil hari ini
+Omzet dan laba dibandingkan dengan hari yang sama minggu lalu, beserta hal yang perlu dicek.
+> Buka Ringkasan | ringkas
+
+Pasang pengingatnya
+Di layar Ringkasan bisa dipilih jam pengingat, supaya tidak lupa mengecek tiap hari.
+
+[rapor]
+Isi biaya tetap
+Sewa, listrik, cicilan, dan biaya lain yang sama tiap bulan. Cukup diisi sekali.
+> Buka Rapor | rapor
+
+Baca untung bersihnya
+Rapor mengurangi laba dengan barang rusak, kas keluar, gaji, dan biaya tetap.
+Bagian "Boleh diambil" adalah uang yang aman dipakai.
+
+[pusat]
+Siapkan PC atau laptop
+Modul ini butuh program Kasir Pusat di komputer pemilik. HP toko tetap bisa jualan tanpa internet.
+
+Buat cabangnya
+Di Kasir Pusat buka menu Cabang, lalu tampilkan QR sambungnya.
+
+Scan QR dari HP ini
+Ketuk Scan QR. Sesudah tersambung, datanya terkirim sendiri.
+> Buka Pusat | pusat
+
+[belanja]
+Jualan dulu beberapa hari
+Daftar belanja terisi sendiri dari barang yang laku.
+
+Kirim atau bawa ke pasar
+Centang yang mau dibeli, kirim lewat WA, lalu ketuk "Sudah dibeli" supaya jadi pembelian.
+> Buka Belanja | belanja
+
+[untung]
+Isi harga beli barang
+Tanpa harga beli, untungnya tidak bisa dihitung.
+> Buka Barang | barang
+
+Betulkan yang untungnya tipis
+Barang yang rugi atau tipis tampil dengan usul harga jualnya.
+> Buka Cek untung | untung
+
+[hpp]
+Catat resepnya sekali
+Ketuk "Pilih barang", lalu isi bahan dan takarannya.
+> Buka HPP | hpp
+
+Ganti harga bahan saja
+Kalau harga bahan naik, ubah di tab Harga bahan. Modal semua barang yang memakainya ikut berubah.
+
+[expired]
+Isi tanggalnya waktu barang datang
+Tanggal kedaluwarsa diisi saat mencatat pembelian atau stok masuk.
+> Buka Stok | stok
+
+Cek peringatannya
+Barang yang hampir atau sudah lewat tanggal tampil di layar kasir.
+
+[rusak]
+Buang barang
+Untuk yang rusak, expired, atau hilang. Stoknya berkurang dan ruginya tercatat.
+> Buka Rusak & retur | rusak
+
+Retur ke pemasok
+Ketuk "Retur barang". Statusnya menunggu sampai barangnya ditukar atau uangnya kembali.
+
+Atur pengingat
+Di layar yang sama bisa dipilih jam pengingat tiap hari.
+
+[endap]
+Lihat modal yang mengendap
+Barang berstok yang lama tidak terjual, diurutkan dari modal terbesar.
+> Buka Tidak laku | endap
+
+Ketuk barangnya
+Pilih turunkan harga, retur ke pemasok, atau jangan beli lagi.
+
+[titip]
+Tandai barang titipan
+Ketuk "Tambah barang titipan", lalu isi penitip dan harga setornya.
+> Buka Titipan | titip
+
+Jual seperti biasa
+Yang harus disetor dihitung sendiri dari barang yang terjual.
+
+Setor ke penitip
+Ketuk "Setor", lalu kirim rinciannya lewat WA.
+
+[varian]
+Centang di barangnya
+Buka barangnya, lalu centang "Stok per varian".
+> Buka Barang | barang
+
+Isi tiap ukuran
+Ketuk "+ Tambah varian", lalu isi nama, stok, dan barcode tiap ukuran atau warna.
+
+Pilih ukuran waktu jual
+Di kasir, ukurannya dipilih setelah barangnya diketuk.
+
+[kategori]
+Isi kategori barang
+Buka barangnya, lalu isi kolom "Kategori / merek".
+> Buka Barang | barang
+
+Saring di kasir
+Deretan kategorinya tampil di atas daftar barang. Ketuk satu untuk melihat isinya saja.
+
+[harga]
+Pilih barangnya
+Centang satu per satu, atau semua barang sekaligus.
+> Buka Ubah harga | harga
+
+Pilih naik berapa
+Misalnya +500 atau +5%. Harga barunya kelihatan dulu sebelum disimpan.
+
+Salah? Ketuk Urung
+Harganya kembali seperti semula, selama layarnya belum ditutup.
+
+[label]
+Sambungkan printer struk
+Label dicetak dengan printer dan kertas yang sama dengan struk.
+> Atur printer | printer
+
+Pilih barangnya
+Centang barang, lalu lihat contoh labelnya sebelum dicetak.
+> Buka Label rak | label
+
+[kasbon]
+Pilih Kasbon waktu bayar
+Di layar Bayar ketuk Kasbon, lalu pilih atau tulis nama pelanggannya.
+
+Tagih lewat WA
+Buka Kasbon, lalu ketuk "Tagih". Yang paling lama belum bayar ada di atas.
+> Buka Kasbon | kasbon
+
+[utang]
+Catat waktu kulakan
+Saat menyimpan pembelian, pilih "Bayar nanti" dan isi jatuh temponya.
+> Buka Stok | stok
+
+Bayar atau cicil
+Ketuk tagihannya di Utang toko, lalu isi jumlah yang dibayar.
+> Buka Utang toko | utang
+
+[kas]
+Isi modal laci
+Uang kembalian yang ada di laci sebelum mulai jualan.
+> Buka Kas laci | kas
+
+Catat uang keluar dan masuk
+Misalnya beli es batu atau bayar parkir, supaya hitungannya cocok.
+
+Tutup kasir
+Hitung uang di laci. Selisihnya langsung kelihatan.
+
+[pulsa]
+Samakan harga jualnya
+Nominal pulsa dan token sudah terisi. Ketuk "Atur", lalu ubah harga yang beda dengan toko.
+> Buka Pulsa | pulsa
+
+Jual dari kasir
+Tombol Pulsa ada di atas daftar barang. Ketuk nominalnya; nomornya boleh dikosongkan.
+
+Pulsanya dikirim seperti biasa
+Aplikasi ini mencatat uang dan untungnya saja, tidak mengirim pulsa.
+
+[absen]
+Masukkan karyawan
+Ketuk "Tambah karyawan" dan isi namanya.
+> Buka Absen | absen
+
+Ketuk Masuk dan Pulang
+Dilakukan karyawan di HP toko ini, waktu datang dan waktu selesai.
+
+Supaya tidak diwakilkan
+Ketuk nama karyawannya, lalu "Pasang PIN absen".
+
+[bagi]
+Tambah orangnya
+Isi nama dan persennya, dari laba atau dari omzet.
+> Buka Bagi hasil | bagi
+
+Bayar kalau sudah waktunya
+Jumlahnya dihitung sendiri dari jualan. Ketuk "Bayar" setelah uangnya diberikan.
+
+[gaji]
+Isi gaji sekali
+Ketuk "+ Tambah karyawan", lalu isi gaji pokok, uang makan, atau lembur.
+> Buka Gaji | gaji
+
+Terbitkan slipnya
+Bulan berikutnya tinggal ketuk "Terbitkan semua", lalu kirim PDF-nya.
+
+[salon]
+Buat layanannya
+Tambah barang, centang "Layanan (jasa, tanpa stok)", lalu isi harga dan komisinya.
+> Tambah layanan | barang-baru
+
+Tambah karyawan
+Yang mengerjakan dan mendapat komisi.
+> Buka Salon | salon
+
+Layani dari kasir
+Ketuk layanannya, pilih yang mengerjakan. Nama pelanggan diisi di keranjang.
